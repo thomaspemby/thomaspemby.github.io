@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Thomas Pemberton-Marsh</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318222f'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' fill='%23fbfaf7' font-family='Georgia, serif' font-size='25' font-weight='600'%3ETPM%3C/text%3E%3Ccircle cx='51' cy='46' r='5' fill='%23c84b31'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .not-found-stage {
+      min-height: calc(100vh - 8.5rem);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 3rem 1.25rem;
+      background: radial-gradient(circle at 50% 30%, rgba(200, 75, 49, 0.08), transparent 55%);
+    }
+
+    .not-found-card {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .code-badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .not-found-copy {
+      margin: 0.9rem auto 1.85rem;
+      color: var(--muted);
+      max-width: 42ch;
+      font-size: 1rem;
+    }
+
+    .not-found-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="/">Thomas Pemberton-Marsh<span class="brand-dot">.</span></a>
+      <nav class="site-nav" aria-label="Navigation">
+        <a href="/#about">About</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#writing">Substack</a>
+        <a class="nav-cta" href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="not-found-stage">
+    <div class="not-found-card anim-in">
+      <span class="code-badge">404 &middot; Not Found</span>
+      <h1>That page isn’t here.</h1>
+      <p class="not-found-copy">
+        The link you followed may have moved or been mistyped—head back to the
+        main page or jump straight to my Substack.
+      </p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/">Back to home &rarr;</a>
+        <a
+          class="btn btn-soft"
+          href="https://thomaspm.substack.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Substack &#8599;
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Thomas Pemberton-Marsh</p>
+      <div class="footer-links">
+        <a href="/admin/">Admin</a>
+        <a href="/">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
