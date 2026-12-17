@@ -1,362 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publisher Studio | The Chamber Brief</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        .admin-split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px auto; max-width: 1550px; padding: 0 20px; }
-        .editor-panel, .preview-panel { background: #ffffff; padding: 35px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,36,71,0.05); border-top: 4px solid var(--primary); height: fit-content; }
-        .preview-panel { border-top-color: var(--blue-tory); min-height: 700px; }
-        
-        .form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
-        .form-group label { font-weight: 700; color: var(--primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .form-group input, 
-        .form-group select { padding: 12px 16px; border: 1px solid var(--border); border-radius: 4px; font-size: 0.95rem; color: var(--text-dark); background-color: #ffffff; width: 100%; height: 48px; box-sizing: border-box; outline: none; transition: border-color 0.2s; }
-        .form-group input:focus, .form-group select:focus { border-color: var(--blue-tory); }
-        
-        /* Dynamic Tag Panel Styles */
-        .tag-suggestions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-        .suggested-tag { background: #f1f5f9; border: 1px solid var(--border); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; color: var(--text-light); cursor: pointer; font-weight: 600; transition: all 0.2s; }
-        .suggested-tag:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi! — Thomas Pemberton-Marsh</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .hi-wrap {
+      min-height: calc(100vh - 4.5rem);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+    }
 
-        /* Advanced Substack Toolbar Styles */
-        .editor-toolbar { display: flex; gap: 5px; background: #f8fafc; border: 1px solid var(--border); border-bottom: none; border-top-left-radius: 4px; border-top-right-radius: 4px; padding: 10px; flex-wrap: wrap; align-items: center; }
-        .editor-toolbar button { background: none; border: 1px solid transparent; padding: 6px 12px; cursor: pointer; border-radius: 3px; color: var(--text-light); font-size: 0.9rem; transition: all 0.2s; font-weight: 500; }
-        .editor-toolbar button:hover { background: #e2e8f0; color: var(--primary); }
-        .toolbar-divider { width: 1px; height: 20px; background: var(--border); margin: 0 8px; }
-        .toolbar-right { margin-left: auto; display: flex; gap: 5px; }
-        
-        .text-area-wrapper textarea { width: 100%; min-height: 480px; padding: 20px; border: 1px solid var(--border); border-top: none; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; font-family: 'Courier New', Courier, monospace; font-size: 1rem; line-height: 1.6; resize: vertical; outline: none; box-sizing: border-box; }
-        .text-area-wrapper textarea:focus { border-color: var(--blue-tory); }
-        
-        .editor-status-bar { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-light); margin-top: 8px; padding: 0 4px; font-weight: 500; }
-        
-        .action-row { display: flex; gap: 15px; margin-top: 25px; }
-        .preview-sandbox { padding: 20px 0; }
-        .preview-empty { color: #94a3b8; text-align: center; margin-top: 100px; font-style: italic; }
+    .wave {
+      display: inline-block;
+      font-size: clamp(4rem, 12vw, 6.5rem);
+      transform-origin: 70% 70%;
+      animation: waveHand 1.8s ease-in-out infinite;
+      cursor: pointer;
+    }
 
-        /* Editorial Element Extensions inside Post Body */
-        .full-post-body img { max-width: 100%; height: auto; border-radius: 4px; margin: 25px 0 10px 0; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .image-caption { display: block; text-align: center; font-size: 0.85rem; color: var(--text-light); font-style: italic; margin-bottom: 25px; }
-        
-        /* Substack-Style Action Buttons */
-        .substack-btn-wrapper { display: flex; justify-content: center; margin: 35px 0; }
-        .substack-action-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #ffffff !important; text-decoration: none !important; padding: 14px 28px; font-weight: 700; font-size: 0.95rem; border-radius: 6px; box-shadow: 0 4px 14px rgba(153,0,0,0.2); transition: all 0.2s; }
-        .substack-action-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(153,0,0,0.3); background: #b30000; }
-        
-        /* Substack-Style Callout Infobox Panels */
-        .substack-callout { background: #f8fafc; border-left: 4px solid var(--blue-tory); padding: 22px 25px; border-radius: 4px; margin: 30px 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-dark); }
-        .substack-callout p:last-child { margin-bottom: 0; }
-    </style>
+    .wave.is-excited {
+      animation: waveHand 0.55s ease-in-out 4;
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(18deg); }
+      30% { transform: rotate(-12deg); }
+      45% { transform: rotate(16deg); }
+      60% { transform: rotate(-8deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wave {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-logo">Thomas Pemberton-Marsh <span style="color: var(--accent); font-size: 0.8rem; vertical-align: super; margin-left: 4px;">Studio</span></a>
-            <ul class="nav-menu">
-                <li><a href="../blog/" class="nav-link"><i class="fas fa-arrow-left"></i> Back to Blog</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <div class="admin-split">
-        
-        <!-- LEFT PANEL: THE SUBSTACK EDITOR CORE -->
-        <section class="editor-panel">
-            <h2 style="font-family: 'Georgia', serif; margin-bottom: 25px; color: var(--primary);">Draft Briefing</h2>
-            
-            <form id="editor-form">
-                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px;">
-                    <div class="form-group">
-                        <label>Locked Article ID</label>
-                        <input type="number" id="art-number" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700; color: #475569;">
-                    </div>
-                    <div class="form-group">
-                        <label>Editorial Category (Type anything)</label>
-                        <input type="text" id="art-category" placeholder="Philosophy & Policy" required>
-                        <div class="tag-suggestions">
-                            <span class="suggested-tag" onclick="selectPresetTag('Philosophy & Policy')">Philosophy & Policy</span>
-                            <span class="suggested-tag" onclick="selectPresetTag('Constitutional Affairs')">Constitutional Affairs</span>
-                            <span class="suggested-tag" onclick="selectPresetTag('Public Policy')">Public Policy</span>
-                            <span class="suggested-tag" onclick="selectPresetTag('Political History')">Political History</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Article Title</label>
-                    <input type="text" id="art-title" placeholder="The Constitutional Imperative..." required>
-                </div>
-
-                <div class="form-group">
-                    <label>Content Layout Block</label>
-                    <div class="editor-toolbar">
-                        <button type="button" onclick="insertTag('bold')" title="Bold Text"><i class="fas fa-bold"></i></button>
-                        <button type="button" onclick="insertTag('italic')" title="Italic Text"><i class="fas fa-italic"></i></button>
-                        <button type="button" onclick="insertTag('h3')" title="Add Subheading"><i class="fas fa-heading"></i></button>
-                        <div class="toolbar-divider"></div>
-                        <button type="button" onclick="insertTag('quote')" title="Insert Blockquote"><i class="fas fa-quote-right"></i> Quote</button>
-                        <button type="button" onclick="insertTag('image')" title="Insert Image Frame"><i class="fas fa-image"></i> Image</button>
-                        <div class="toolbar-divider"></div>
-                        <button type="button" onclick="insertTag('divider')" title="Insert Editorial Divider"><i class="fas fa-minus"></i> Divider</button>
-                        <button type="button" onclick="insertTag('button')" title="Insert Call to Action Button" style="color: var(--blue-tory);"><i class="fas fa-link"></i> Button</button>
-                        <button type="button" onclick="insertTag('callout')" title="Insert Callout Panel"><i class="fas fa-info-circle"></i> Panel</button>
-                        
-                        <div class="toolbar-right">
-                            <button type="button" id="clear-draft-btn" title="Clear Canvas Backup" style="color: var(--accent);"><i class="fas fa-trash-alt"></i></button>
-                        </div>
-                    </div>
-                    <div class="text-area-wrapper">
-                        <textarea id="art-body" placeholder="Write your briefing prose here. Hit double enter for paragraph block separations." required></textarea>
-                    </div>
-                    
-                    <div class="editor-status-bar">
-                        <span id="word-count-display">Words: 0</span>
-                        <span id="reading-time-display">Reading Time: 0 min</span>
-                        <span id="autosave-status" style="font-style: italic; opacity: 0.7;">Draft saved locally</span>
-                    </div>
-                </div>
-
-                <div class="action-row">
-                    <button type="button" id="preview-btn" class="btn btn-secondary" style="flex: 1; cursor: pointer; padding: 12px;">Update Live Preview <i class="fas fa-eye" style="margin-left: 6px;"></i></button>
-                    <button type="submit" class="btn btn-primary" style="flex: 1; cursor: pointer; border: none; padding: 12px;">Save Directly to Directory <i class="fas fa-save" style="margin-left: 6px;"></i></button>
-                </div>
-            </form>
-        </section>
-
-        <!-- RIGHT PANEL: REAL-TIME PORTFOLIO PREVIEW -->
-        <section class="preview-panel">
-            <h2 style="font-family: 'Georgia', serif; margin-bottom: 10px; color: #64748b; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Live Document Render Preview</h2>
-            <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 20px;">
-            
-            <div id="preview-viewport" class="preview-sandbox full-post-body">
-                <div class="preview-empty">Your article composition layout will render here inside the global template variables.</div>
-            </div>
-        </section>
-
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../index.html">TPM<span class="dot">.</span></a>
+      <nav class="site-nav">
+        <a href="../index.html">&larr; Back to site</a>
+      </nav>
     </div>
+  </header>
 
-    <footer class="main-footer" style="margin-top: 100px;">
-        <div class="container footer-content">
-            <p>&copy; 2026 Thomas Pemberton-Marsh. Publisher Studio Board.</p>
-        </div>
-    </footer>
+  <main class="hi-wrap">
+    <div>
+      <div class="wave" id="wavingHand" role="img" aria-label="Waving hand" title="Click to wave back!">&#128075;</div>
+      <h1 id="hiTitle">Hi there!</h1>
+      <p class="lead" id="hiSub" style="margin: 0.75rem auto 1.75rem;">
+        You found the admin page. Nothing secret here—just a wave 👋
+      </p>
+      <a class="btn btn-primary" href="../index.html">Head back home</a>
+    </div>
+  </main>
 
-    <script>
-        const numInput = document.getElementById('art-number');
-        const textarea = document.getElementById('art-body');
-        const titleInput = document.getElementById('art-title');
-        const categoryInput = document.getElementById('art-category');
-        const autosaveStatus = document.getElementById('autosave-status');
+  <script>
+    (function () {
+      const hand = document.getElementById("wavingHand");
+      const title = document.getElementById("hiTitle");
+      const sub = document.getElementById("hiSub");
+      const greetings = [
+        ["Hi there!", "You found the admin page. Nothing secret here—just a wave."],
+        ["Hey! 👋", "Glad you made it over. Click the hand again if you want another wave."],
+        ["Hello again!", "Hope you’re having a good one."],
+      ];
+      let i = 0;
 
-        document.addEventListener("DOMContentLoaded", () => {
-            fetch('/articles/')
-                .then(res => res.text())
-                .then(html => {
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-                    const links = Array.from(doc.querySelectorAll('a'))
-                                       .map(a => a.getAttribute('href'))
-                                       .filter(href => href && /^\d+\.html$/.test(href));
-                    const maxNum = links.reduce((max, cur) => Math.max(max, parseInt(cur)), 0);
-                    numInput.value = maxNum + 1;
-                }).catch(() => { numInput.value = 1; });
-
-            if (localStorage.getItem('briefing_draft_title')) titleInput.value = localStorage.getItem('briefing_draft_title');
-            if (localStorage.getItem('briefing_draft_cat')) categoryInput.value = localStorage.getItem('briefing_draft_cat');
-            if (localStorage.getItem('briefing_draft_body')) {
-                textarea.value = localStorage.getItem('briefing_draft_body');
-                updateMetrics();
-            }
+      if (hand) {
+        hand.addEventListener("click", () => {
+          i = (i + 1) % greetings.length;
+          if (title) title.textContent = greetings[i][0];
+          if (sub) sub.textContent = greetings[i][1];
+          hand.classList.remove("is-excited");
+          void hand.offsetWidth;
+          hand.classList.add("is-excited");
         });
-
-        function selectPresetTag(tagName) {
-            categoryInput.value = tagName;
-            triggerAutoSave();
-        }
-
-        function updateMetrics() {
-            const text = textarea.value.trim();
-            const words = text.length > 0 ? text.split(/\s+/).length : 0;
-            document.getElementById('word-count-display').innerText = `Words: ${words}`;
-            const readTime = Math.ceil(words / 200);
-            document.getElementById('reading-time-display').innerText = `Reading Time: ~${readTime} min`;
-        }
-
-        function triggerAutoSave() {
-            localStorage.setItem('briefing_draft_title', titleInput.value);
-            localStorage.setItem('briefing_draft_cat', categoryInput.value);
-            localStorage.setItem('briefing_draft_body', textarea.value);
-            autosaveStatus.innerText = "Draft auto-saved structural state";
-            setTimeout(() => { autosaveStatus.innerText = "Draft saved locally"; }, 2000);
-        }
-
-        function clearDraftCache() {
-            localStorage.removeItem('briefing_draft_title');
-            localStorage.removeItem('briefing_draft_cat');
-            localStorage.removeItem('briefing_draft_body');
-        }
-
-        function launchCopyFallbackPanel(fileNum, compiledMarkup) {
-            const previewViewport = document.getElementById('preview-viewport');
-            
-            previewViewport.innerHTML = `
-                <div style="background: #fffbeb; border: 1px solid #fef08a; padding: 20px; border-radius: 6px; margin-bottom: 25px;">
-                    <h3 style="color: #a16207; font-size: 1rem; margin-bottom: 8px;"><i class="fas fa-exclamation-triangle"></i> Browser Saving Bypassed</h3>
-                    <p style="font-size: 0.85rem; color: #713f12; margin-bottom: 0; line-height: 1.5;">
-                        Because your local environment is running over an unencrypted stream (HTTP), direct file system write access is locked. Use this copy box to grab your compiled code asset manually!
-                    </p>
-                </div>
-
-                <div class="form-group" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
-                    <label style="font-weight: 700; color: var(--primary); font-size: 0.85rem; text-transform: uppercase;">Target Destination Filename: <strong style="color: var(--accent);">${fileNum}.html</strong></label>
-                    <div>
-                        <button type="button" id="copy-code-btn" style="background: var(--primary); color: #fff; border: none; padding: 10px 18px; border-radius: 4px; font-weight: 600; cursor: pointer; margin: 5px 0; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s;">
-                            <i class="fas fa-copy"></i> Copy Article Code
-                        </button>
-                    </div>
-                    <textarea id="fallback-code-box" readonly style="width:100%; min-height: 350px; font-family: monospace; font-size: 0.85rem; background: #0f172a; color: #cbd5e1; padding: 15px; border-radius: 4px; box-sizing: border-box; outline: none; resize: vertical; line-height: 1.5; border: 1px solid var(--border);"></textarea>
-                </div>
-            `;
-
-            const codeBox = document.getElementById('fallback-code-box');
-            codeBox.value = compiledMarkup;
-
-            const copyBtn = document.getElementById('copy-code-btn');
-            copyBtn.addEventListener('click', () => {
-                codeBox.select();
-                navigator.clipboard.writeText(compiledMarkup);
-                
-                copyBtn.style.background = "#16a34a";
-                copyBtn.innerHTML = `<i class="fas fa-check"></i> Code Copied!`;
-                
-                clearDraftCache();
-                
-                setTimeout(() => {
-                    copyBtn.style.background = "var(--primary)";
-                    copyBtn.innerHTML = `<i class="fas fa-copy"></i> Copy Article Code`;
-                }, 3000);
-            });
-        }
-
-        textarea.addEventListener('input', () => { updateMetrics(); triggerAutoSave(); });
-        titleInput.addEventListener('input', triggerAutoSave);
-        categoryInput.addEventListener('input', triggerAutoSave);
-
-        document.getElementById('clear-draft-btn').addEventListener('click', () => {
-            if(confirm("Completely wipe your active writing canvas?")) {
-                textarea.value = "";
-                titleInput.value = "";
-                categoryInput.value = "";
-                clearDraftCache();
-                updateMetrics();
-            }
-        });
-
-        function insertTag(type) {
-            const start = textarea.selectionStart;
-            const end = textarea.selectionEnd;
-            const text = textarea.value;
-            const selected = text.substring(start, end);
-            
-            let replaced = "";
-            if(type === 'bold') replaced = `<strong>${selected}</strong>`;
-            if(type === 'italic') replaced = `<em>${selected}</em>`;
-            if(type === 'h3') replaced = `\n<h3>${selected || 'Subsection Heading Title'}</h3>\n`;
-            if(type === 'quote') replaced = `\n<blockquote>\n    "${selected || 'Key analytical briefing takeaway statement.'}"\n</blockquote>\n`;
-            if(type === 'divider') replaced = `\n<div class="editorial-divider"></div>\n`;
-            
-            if(type === 'image') {
-                const imgPath = prompt("Enter the relative path to your image asset file:\n(e.g., /images/chart.png)", "/images/");
-                if (imgPath === null) return;
-                const caption = prompt("Enter an optional image caption line text:", "Figure 1: Comparative Structural Matrix Analysis.");
-                replaced = `\n<img src="${imgPath}" alt="${selected || 'Editorial Media Asset'}">\n<span class="image-caption">${caption}</span>\n`;
-            }
-            
-            if(type === 'button') {
-                const label = prompt("Enter the text to show inside the action button:", "Subscribe to The Chamber Brief");
-                if (label === null) return;
-                const linkUrl = prompt("Enter the URL link target endpoint directory destination:", "/contact/");
-                replaced = `\n<div class="substack-btn-wrapper">\n    <a href="${linkUrl}" class="substack-action-btn">${label} <i class="fas fa-arrow-right" style="margin-left: 8px; font-size: 0.85rem;"></i></a>\n</div>\n`;
-            }
-
-            if(type === 'callout') {
-                replaced = `\n<div class="substack-callout">\n    <strong>Briefing Note:</strong> ${selected || 'Enter your high-impact metric data summary block text elements here.'}\n</div>\n`;
-            }
-            
-            textarea.value = text.substring(0, start) + replaced + text.substring(end);
-            textarea.focus();
-            textarea.setSelectionRange(start + replaced.length, start + replaced.length);
-            updateMetrics();
-            triggerAutoSave();
-        }
-
-        function compileMarkup() {
-            const title = titleInput.value || "Untitled Briefing";
-            const category = categoryInput.value || "Analysis";
-            
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const todayFormatted = new Date().toLocaleDateString('en-US', options);
-            const metaTagString = `${todayFormatted} · ${category}`;
-
-            const rawBody = textarea.value;
-            const blockElements = rawBody.split('\n\n')
-                .map(block => {
-                    block = block.trim();
-                    if (block.startsWith('<blockquote') || block.startsWith('<p>') || 
-                        block.startsWith('<img') || block.startsWith('<span class="image-caption"') ||
-                        block.startsWith('<h3') || block.startsWith('<div class="editorial-divider"') ||
-                        block.startsWith('<div class="substack-btn-wrapper"') || block.startsWith('<div class="substack-callout"')) {
-                        return block;
-                    }
-                    return block.length > 0 ? `<p>${block}</p>` : '';
-                }).join('\n    ');
-
-            return `<span class="post-meta">${metaTagString}</span>
-<h1 class="full-post-title">${title}</h1>
-<div class="editorial-divider"></div>
-<div class="full-post-body">
-    ${blockElements}
-</div>`;
-        }
-
-        document.getElementById('preview-btn').addEventListener('click', () => {
-            document.getElementById('preview-viewport').innerHTML = compileMarkup();
-        });
-
-        document.getElementById('editor-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const fileNum = numInput.value;
-            const content = compileMarkup();
-
-            if ('showSaveFilePicker' in window) {
-                try {
-                    const options = {
-                        suggestedName: `${fileNum}.html`,
-                        types: [{ description: 'HTML Snippet Source File', accept: { 'text/html': ['.html'] } }]
-                    };
-                    
-                    const handle = await window.showSaveFilePicker(options);
-                    const writable = await handle.createWritable();
-                    await writable.write(content);
-                    await writable.close();
-                    
-                    clearDraftCache();
-                    alert(`File written successfully! Access at /blog/?blog=${fileNum}`);
-                    window.location.reload();
-                    return;
-                } catch (err) {
-                    console.warn("Direct folder storage writing rejected. Switching to local markup panel display template...");
-                }
-            }
-
-            launchCopyFallbackPanel(fileNum, content);
-        });
-    </script>
+      }
+    })();
+  </script>
 </body>
 </html>
