@@ -16,58 +16,242 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/style.css" />
   <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #18222f;
+      --muted: #525d6b;
+      --rule: #e2dcd0;
+      --accent: #c84b31;
+      --accent-dark: #a83b24;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.75rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark);
+    }
+
     .not-found-stage {
       min-height: calc(100vh - 8.5rem);
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 3rem 1.25rem;
-      background: radial-gradient(circle at 50% 30%, rgba(200, 75, 49, 0.08), transparent 55%);
+      padding: 2.5rem 1.25rem;
+      background: radial-gradient(circle at 50% 35%, rgba(200, 75, 49, 0.08), transparent 55%);
     }
 
     .not-found-card {
-      max-width: 500px;
+      max-width: 480px;
       width: 100%;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .code-badge {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .code-pill {
       display: inline-block;
       padding: 0.3rem 0.85rem;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--rule);
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .oops-icon {
+      display: inline-block;
+      font-size: clamp(3.5rem, 10vw, 5.25rem);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      letter-spacing: -0.02em;
+      line-height: 1.14;
+    }
+
+    h1 em {
+      font-style: italic;
       color: var(--accent);
-      margin-bottom: 1rem;
     }
 
     .not-found-copy {
-      margin: 0.9rem auto 1.85rem;
+      margin: 0.85rem auto 1.75rem;
       color: var(--muted);
-      max-width: 42ch;
+      max-width: 38ch;
       font-size: 1rem;
     }
 
-    .not-found-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-soft {
+      background: var(--surface);
+      border-color: var(--rule);
+      color: var(--ink);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--ink);
+    }
+
+    .site-footer {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .site-nav {
+        gap: 0.85rem;
+        font-size: 0.82rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="site-header" id="siteHeader">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">Thomas Pemberton-Marsh<span class="brand-dot">.</span></a>
       <nav class="site-nav" aria-label="Navigation">
         <a href="/#about">About</a>
-        <a href="/#experience">Experience</a>
         <a href="/#writing">Substack</a>
         <a class="nav-cta" href="/">Home</a>
       </nav>
@@ -75,14 +259,15 @@
   </header>
 
   <main class="not-found-stage">
-    <div class="not-found-card anim-in">
-      <span class="code-badge">404 &middot; Not Found</span>
-      <h1>That page isn’t here.</h1>
+    <div class="not-found-card">
+      <div class="code-pill">404 &middot; Page not found</div>
+      <div><span class="oops-icon" aria-hidden="true">&#129300;</span></div>
+      <h1>Nothing <em>here.</em></h1>
       <p class="not-found-copy">
-        The link you followed may have moved or been mistyped—head back to the
-        main page or jump straight to my Substack.
+        Looks like this page isn’t at this address. Head back home or check out
+        what I’ve been writing on Substack.
       </p>
-      <div class="not-found-actions">
+      <div class="actions">
         <a class="btn btn-primary" href="/">Back to home &rarr;</a>
         <a
           class="btn btn-soft"
