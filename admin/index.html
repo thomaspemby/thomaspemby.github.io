@@ -8,88 +8,161 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../style.css" />
   <style>
-    .hi-wrap {
+    .hi-stage {
       min-height: calc(100vh - 4.5rem);
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 2rem 1.25rem;
+      padding: 2.5rem 1.25rem;
+      background: radial-gradient(circle at 50% 35%, rgba(200, 75, 49, 0.08), transparent 55%);
     }
 
-    .wave {
+    .hi-card {
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .domain-pill {
       display: inline-block;
-      font-size: clamp(4rem, 12vw, 6.5rem);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .wave-hand {
+      display: inline-block;
+      font-size: clamp(4.25rem, 12vw, 6.75rem);
+      line-height: 1;
       transform-origin: 70% 70%;
-      animation: waveHand 1.8s ease-in-out infinite;
+      animation: gentleWave 2.2s ease-in-out infinite;
       cursor: pointer;
+      user-select: none;
     }
 
-    .wave.is-excited {
-      animation: waveHand 0.55s ease-in-out 4;
+    .wave-hand.is-waving-hard {
+      animation: bigWave 0.6s ease-in-out 3;
     }
 
-    @keyframes waveHand {
+    @keyframes gentleWave {
       0%, 100% { transform: rotate(0deg); }
-      15% { transform: rotate(18deg); }
-      30% { transform: rotate(-12deg); }
-      45% { transform: rotate(16deg); }
-      60% { transform: rotate(-8deg); }
-      75% { transform: rotate(10deg); }
+      14% { transform: rotate(16deg); }
+      28% { transform: rotate(-10deg); }
+      42% { transform: rotate(14deg); }
+      56% { transform: rotate(-6deg); }
+      70% { transform: rotate(8deg); }
+    }
+
+    @keyframes bigWave {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(22deg) scale(1.06); }
+      50% { transform: rotate(-16deg) scale(1.06); }
+      75% { transform: rotate(18deg) scale(1.04); }
+    }
+
+    .hi-title {
+      margin-top: 1rem;
+    }
+
+    .hi-copy {
+      margin: 0.85rem auto 1.75rem;
+      color: var(--muted);
+      max-width: 38ch;
+      font-size: 1.02rem;
+    }
+
+    .wave-counter {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .wave {
+      .wave-hand {
         animation: none;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="wordmark" href="../index.html">TPM<span class="dot">.</span></a>
-      <nav class="site-nav">
-        <a href="../index.html">&larr; Back to site</a>
+      <a class="brand" href="../index.html">Thomas Pemberton-Marsh<span class="brand-dot">.</span></a>
+      <nav class="site-nav" aria-label="Navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#writing">Substack</a>
+        <a class="nav-cta" href="../index.html">Home</a>
       </nav>
     </div>
   </header>
 
-  <main class="hi-wrap">
-    <div>
-      <div class="wave" id="wavingHand" role="img" aria-label="Waving hand" title="Click to wave back!">&#128075;</div>
-      <h1 id="hiTitle">Hi there!</h1>
-      <p class="lead" id="hiSub" style="margin: 0.75rem auto 1.75rem;">
-        You found the admin page. Nothing secret here—just a wave 👋
+  <main class="hi-stage">
+    <div class="hi-card anim-in">
+      <div class="domain-pill" id="hostBadge">thomaspembertonmarsh.com/admin</div>
+
+      <div>
+        <span
+          class="wave-hand"
+          id="waveHand"
+          role="img"
+          aria-label="Waving hand"
+          title="Click to wave back!"
+        >&#128075;</span>
+      </div>
+
+      <h1 class="hi-title" id="waveHeading">Hi there!</h1>
+      <p class="hi-copy" id="waveMessage">
+        You made it to the admin page. Nothing hidden here—just a wave 👋
       </p>
-      <a class="btn btn-primary" href="../index.html">Head back home</a>
+
+      <a class="btn btn-primary" href="../index.html">Back to main site &rarr;</a>
+
+      <span class="wave-counter" id="waveCount">Click the hand to wave back</span>
     </div>
   </main>
 
   <script>
     (function () {
-      const hand = document.getElementById("wavingHand");
-      const title = document.getElementById("hiTitle");
-      const sub = document.getElementById("hiSub");
-      const greetings = [
-        ["Hi there!", "You found the admin page. Nothing secret here—just a wave."],
-        ["Hey! 👋", "Glad you made it over. Click the hand again if you want another wave."],
-        ["Hello again!", "Hope you’re having a good one."],
+      const hostBadge = document.getElementById("hostBadge");
+      if (hostBadge && window.location.hostname) {
+        hostBadge.textContent = window.location.hostname + window.location.pathname.replace(/\/$/, "");
+      }
+
+      const hand = document.getElementById("waveHand");
+      const heading = document.getElementById("waveHeading");
+      const message = document.getElementById("waveMessage");
+      const counter = document.getElementById("waveCount");
+
+      const messages = [
+        ["Hi there!", "You made it to the admin page. Nothing hidden here—just a wave."],
+        ["Hey! 👋", "Good to see you. Click the hand again if you want another wave."],
+        ["Hello again!", "Hope your day is going well—head back anytime."],
       ];
-      let i = 0;
+
+      let step = 0;
+      let waves = 0;
 
       if (hand) {
         hand.addEventListener("click", () => {
-          i = (i + 1) % greetings.length;
-          if (title) title.textContent = greetings[i][0];
-          if (sub) sub.textContent = greetings[i][1];
-          hand.classList.remove("is-excited");
+          waves += 1;
+          step = (step + 1) % messages.length;
+          if (heading) heading.textContent = messages[step][0];
+          if (message) message.textContent = messages[step][1];
+          if (counter) counter.textContent = "Waves exchanged: " + waves;
+
+          hand.classList.remove("is-waving-hard");
           void hand.offsetWidth;
-          hand.classList.add("is-excited");
+          hand.classList.add("is-waving-hard");
         });
       }
     })();
